@@ -177,7 +177,20 @@ function envioOperacional(e) {
          e.tem_data_reservada === true ||
          e.tem_data_reservada === false;
 }
+function erroRecente(e, force = false) {
+  if (force) return false;
 
+  const erro = e.itens_ultimo_erro;
+  if (!erro || !erro.em) return false;
+
+  const dataErro = new Date(erro.em).getTime();
+  if (!dataErro || Number.isNaN(dataErro)) return false;
+
+  const minutosDesdeErro = (Date.now() - dataErro) / 1000 / 60;
+  const cooldown = Number(process.env.ERROR_COOLDOWN_MINUTES || 60);
+
+  return minutosDesdeErro < cooldown;
+}
 function precisaAtualizarItens(e, force = false) {
   if (force) return true;
 
@@ -416,7 +429,19 @@ async function rodarUmaRodada(options = {}) {
     await atualizarWorkerStatus({ running: true, last_start: lastRun });
 
     const enviosOperacionais = (await lerEnviosFirebase()).filter(envioOperacional);
-    const envios = enviosOperacionais.filter(e => precisaAtualizarItens(e, force));
+    const envios = enviosOperacionais
+  .filter(e => !erroRecente(e, force))
+  .filter(e => {
+    const conta = contaPorNome(e.conta);
+
+    if (!conta || !conta.cookie) {
+      log(`Pulando envio ${e.id_envio}: cookie não configurado para ${e.conta}`);
+      return false;
+    }
+
+    return true;
+  })
+  .filter(e => precisaAtualizarItens(e, force));
 
     result.envios_operacionais = enviosOperacionais.length;
     result.envios_para_atualizar = envios.length;
