@@ -2,7 +2,6 @@ FROM node:20-bookworm-slim
 
 WORKDIR /app
 
-# Chromium + dependências necessárias para Puppeteer em container Linux.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
     ca-certificates \

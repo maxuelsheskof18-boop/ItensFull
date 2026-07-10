@@ -1,0 +1,42 @@
+# DashFull Easypanel Worker v1.3.0
+
+FIREBASE_DB_URL=https://dashfulll-2321b-default-rtdb.firebaseio.com
+PORT=3000
+
+# continuous = roda automático em loop
+# api = só roda quando chamar /sync-items
+WORKER_MODE=continuous
+RUN_ON_START=true
+
+# Balanceamento por rodada
+MAX_ENVIOS_POR_RODADA=20
+MAX_POR_CONTA_POR_RODADA=5
+
+# Intervalo entre rodadas automáticas
+INTERVALO_MINUTOS=15
+
+# Reatualizar itens já puxados depois de X horas
+STALE_HOURS=12
+
+# Quando um envio der erro, pula ele por X minutos para não travar nele
+ERROR_COOLDOWN_MINUTES=180
+
+HEADLESS=true
+PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
+# Se quiser proteger /sync-items, coloque uma chave.
+SYNC_SECRET=
+
+# Vazio = processa todas as contas com cookie configurado.
+# Exemplo se quiser limitar:
+# ENABLED_ACCOUNTS=EKN,EHF Suprimentos,EHF Comercio,EHF Distribuidora
+ENABLED_ACCOUNTS=
+
+# Pode começar com EKN, mas vai balancear e seguir outras contas também.
+ACCOUNT_PRIORITY=EKN,EHF Suprimentos,EHF Comercio,EHF Distribuidora
+
+# Cookies das contas. Cole em uma linha só no Easypanel.
+COOKIE_EHF_DISTRIBUIDORA=
+COOKIE_EHF_COMERCIO=
+COOKIE_EHF_SUPRIMENTOS=
+COOKIE_EKN=
