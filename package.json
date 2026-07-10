@@ -1,0 +1,19 @@
+{
+  "name": "dashfull-easypanel-worker",
+  "version": "1.0.0",
+  "description": "Worker online para puxar automaticamente itens dos envios Full do Mercado Livre e gravar no Firebase.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "once": "node server.js once"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.19.2",
+    "puppeteer-core": "^24.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
